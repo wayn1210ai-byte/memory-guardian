@@ -1,0 +1,14 @@
+{
+  "fam_0c936e85": {
+    "elder_name": "媽媽",
+    "members": [
+      {
+        "uid": "0c936e85",
+        "name": "小柴子",
+        "role": "primary",
+        "relation": "子女"
+      }
+    ],
+    "created": "2026-05-27"
+  }
+}

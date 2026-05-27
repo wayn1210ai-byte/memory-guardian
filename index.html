@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>憶起守護 - Memory Guardian</title>
+<style>
+/* ═══════════════════════════════════
+   憶起守護 - Memory Guardian
+   溫暖安心 × 高對比 × 大字體
+   ═══════════════════════════════════ */
+
+:root {
+  --primary: #1A365D;
+  --primary-light: #2C5282;
+  --primary-dark: #0F2440;
+  --accent: #F6AD55;
+  --accent-dark: #ED8936;
+  --accent-light: #FEEBC8;
+  --emergency: #E53E3E;
+  --emergency-dark: #C53030;
+  --success: #48BB78;
+  --success-dark: #38A169;
+  --bg: #FFF8F0;
+  --bg-card: #FFFFFF;
+  --text: #1A202C;
+  --text-light: #4A5568;
+  --text-white: #FFFFFF;
+  --border: #E2D5C7;
+  --shadow: 0 4px 20px rgba(26, 54, 93, 0.12);
+  --shadow-lg: 0 8px 32px rgba(26, 54, 93, 0.18);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --font-lg: 22px;
+  --font-xl: 26px;
+  --font-xxl: 32px;
+  --touch-min: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--font-lg);
+  line-height: 1.6;
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ── Containers ── */
+.page { display: none; min-height: 100vh; padding: 0 0 90px 0; }
+.page.active { display: block; }
+.container { padding: 16px; max-width: 480px; margin: 0 auto; }
+
+/* ── Header ── */
+.app-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  padding: 20px 16px 24px;
+  color: var(--text-white);
+  position: relative;
+  overflow: hidden;
+}
+.app-header::after {
+  content: '';
+  position: absolute; bottom: -20px; right: -20px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(246,173,85,0.15), transparent);
+  border-radius: 50%;
+}
+.app-header h1 { font-size: var(--font-xxl); font-weight: 800; letter-spacing: 1px; }
+.app-header .subtitle { font-size: 16px; opacity: 0.85; margin-top: 4px; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.header-user { font-size: 16px; opacity: 0.9; background: rgba(255,255,255,0.15); padding: 4px 14px; border-radius: 20px; }
+
+/* ── Back Button ── */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--text-white); font-size: 18px; font-weight: 600;
+  background: rgba(255,255,255,0.15); border: none;
+  padding: 8px 16px; border-radius: 12px; cursor: pointer;
+  min-height: 44px; margin-bottom: 8px;
+}
+
+/* ── Big Buttons ── */
+.big-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.big-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 140px; padding: 20px 12px;
+  border-radius: var(--radius); border: none;
+  font-size: 18px; font-weight: 700; color: var(--text-white);
+  cursor: pointer; box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  text-align: center; gap: 8px;
+}
+.big-btn:active { transform: scale(0.96); }
+.big-btn .icon { font-size: 48px; display: block; line-height: 1; }
+.big-btn .label { font-size: var(--font-lg); font-weight: 700; }
+.big-btn .sub { font-size: 14px; opacity: 0.85; font-weight: 400; }
+.big-btn-emergency { background: linear-gradient(135deg, var(--emergency), var(--emergency-dark)); grid-column: 1 / -1; min-height: 80px; flex-direction: row; }
+.big-btn-emergency .icon { font-size: 40px; }
+.big-btn-green { background: linear-gradient(135deg, #48BB78, #38A169); }
+.big-btn-blue { background: linear-gradient(135deg, var(--primary-light), var(--primary)); }
+.big-btn-purple { background: linear-gradient(135deg, #805AD5, #6B46C1); }
+
+/* ── Forms ── */
+.input-group { margin-bottom: 16px; }
+.input-group label { display: block; font-size: 16px; font-weight: 600; color: var(--text-light); margin-bottom: 6px; }
+.input-field {
+  width: 100%; min-height: var(--touch-min); padding: 12px 16px;
+  font-size: var(--font-lg); border: 2px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--bg-card);
+  color: var(--text); outline: none;
+  transition: border-color 0.2s;
+}
+.input-field:focus { border-color: var(--primary-light); }
+textarea.input-field { min-height: 100px; resize: vertical; }
+
+.btn-primary {
+  width: 100%; min-height: var(--touch-min);
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  color: var(--text-white); border: none; border-radius: var(--radius-sm);
+  font-size: var(--font-lg); font-weight: 700; cursor: pointer;
+  transition: transform 0.12s; -webkit-tap-highlight-color: transparent;
+}
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-outline {
+  width: 100%; min-height: var(--touch-min);
+  background: transparent; color: var(--primary-light);
+  border: 2.5px solid var(--primary-light); border-radius: var(--radius-sm);
+  font-size: var(--font-lg); font-weight: 600; cursor: pointer;
+}
+
+.btn-sm {
+  min-height: 48px; padding: 8px 20px; font-size: 18px;
+  border-radius: 12px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+
+.line-btn {
+  background: #06C755; color: white; border: none;
+  width: 100%; min-height: var(--touch-min);
+  border-radius: var(--radius-sm); font-size: var(--font-lg); font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--bg-card); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow);
+  margin-bottom: 16px; border: 1px solid var(--border);
+}
+.card-title { font-size: var(--font-xl); font-weight: 700; margin-bottom: 12px; color: var(--primary); }
+
+/* ── Icon Grid (Health Log) ── */
+.icon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.icon-opt {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 16px 8px; border-radius: var(--radius-sm);
+  border: 2.5px solid var(--border); background: var(--bg-card);
+  cursor: pointer; transition: 0.15s; min-height: 90px;
+  -webkit-tap-highlight-color: transparent;
+}
+.icon-opt.selected {
+  border-color: var(--primary-light);
+  background: #EBF4FF; transform: scale(1.03);
+}
+.icon-opt .ico { font-size: 36px; }
+.icon-opt .txt { font-size: 16px; font-weight: 600; }
+
+/* ── Emergency Guide ── */
+.guide-step {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px; margin-bottom: 10px;
+  background: #FFF5F5; border-radius: var(--radius-sm);
+  border-left: 4px solid var(--emergency);
+  font-size: var(--font-lg); line-height: 1.5;
+}
+.guide-step .num { font-weight: 800; color: var(--emergency); font-size: var(--font-xl); white-space: nowrap; min-width: 32px; }
+
+/* ── Journal Feed ── */
+.feed-entry {
+  display: flex; gap: 12px; padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.feed-entry:last-child { border-bottom: none; }
+.feed-avatar { font-size: 36px; flex-shrink: 0; }
+.feed-body { flex: 1; }
+.feed-name { font-weight: 700; font-size: 16px; color: var(--primary); }
+.feed-time { font-size: 13px; color: var(--text-light); }
+.feed-text { font-size: var(--font-lg); margin-top: 4px; }
+.feed-ad {
+  background: #FAF5FF; border-radius: 12px; padding: 12px 16px;
+  margin: 12px 0; display: flex; align-items: center; gap: 12px;
+  font-size: 16px; border: 1px solid #E9D8FD;
+}
+.feed-ad .ad-icon { font-size: 28px; }
+
+/* ── Medicine Card ── */
+.med-card {
+  background: #EBF8FF; border-radius: var(--radius-sm);
+  padding: 14px 16px; margin-bottom: 10px;
+  border-left: 4px solid var(--primary-light);
+}
+.med-name { font-weight: 700; font-size: var(--font-lg); }
+.med-info { font-size: 16px; color: var(--text-light); margin-top: 4px; }
+.med-btn {
+  margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 6px 16px; border-radius: 10px;
+  border: none; font-weight: 600; font-size: 16px;
+  cursor: pointer;
+}
+.med-taken { background: var(--success); color: white; }
+.med-pending { background: var(--accent); color: var(--text); }
+
+/* ── Location ── */
+.map-placeholder {
+  width: 100%; height: 200px; background: linear-gradient(135deg, #EBF8FF, #E0EDFA);
+  border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+  font-size: 48px; border: 2px dashed var(--border); margin-bottom: 12px;
+}
+.location-info {
+  display: flex; justify-content: space-between; gap: 8px;
+}
+.loc-stat {
+  flex: 1; text-align: center; padding: 12px; border-radius: 12px;
+  background: #F7FAFC; border: 1px solid var(--border);
+}
+.loc-stat .num { font-size: var(--font-xxl); font-weight: 800; color: var(--primary); }
+.loc-stat .lbl { font-size: 14px; color: var(--text-light); }
+
+/* ── Tabs ── */
+.tab-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--bg-card); border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around; padding: 6px 0 env(safe-area-inset-bottom, 6px);
+  z-index: 100; box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+}
+.tab-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 8px; border: none; background: none;
+  font-size: 11px; color: var(--text-light); cursor: pointer; min-width: 60px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s;
+}
+.tab-item.active { color: var(--primary); font-weight: 700; }
+.tab-item .ti { font-size: 24px; }
+
+/* ── Splash / Login ── */
+.splash {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 40px 24px;
+  background: linear-gradient(160deg, var(--primary), var(--primary-dark));
+  color: var(--text-white); text-align: center;
+}
+.splash .logo { font-size: 80px; margin-bottom: 16px; }
+.splash h1 { font-size: 36px; font-weight: 800; letter-spacing: 2px; }
+.splash p { font-size: 18px; opacity: 0.85; margin-top: 8px; max-width: 320px; line-height: 1.5; }
+.splash-form { margin-top: 40px; width: 100%; max-width: 400px; }
+.splash-form .input-field { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: white; }
+.splash-form .input-field::placeholder { color: rgba(255,255,255,0.5); }
+.splash-form .input-field:focus { border-color: var(--accent); }
+.splash-form .btn-primary { background: var(--accent); color: var(--text); margin-top: 8px; }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--primary); color: white; padding: 14px 24px;
+  border-radius: 14px; font-size: 18px; font-weight: 600;
+  box-shadow: var(--shadow-lg); z-index: 999;
+  opacity: 0; transition: opacity 0.3s; max-width: 90%;
+  text-align: center;
+}
+.toast.show { opacity: 1; }
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: none; align-items: center; justify-content: center; z-index: 200;
+  padding: 20px;
+}
+.modal-overlay.show { display: flex; }
+.modal-box {
+  background: var(--bg-card); border-radius: var(--radius);
+  padding: 24px; max-width: 420px; width: 100%;
+  max-height: 80vh; overflow-y: auto;
+}
+.modal-title { font-size: var(--font-xl); font-weight: 700; margin-bottom: 16px; }
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.modal-actions .btn-primary { flex: 1; }
+
+/* ── Animations ── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.3s ease; }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229,62,62,0.5); }
+  50% { box-shadow: 0 0 0 16px rgba(229,62,62,0); }
+}
+.pulse { animation: pulse 2s infinite; }
+
+/* ── Responsive ── */
+@media (max-width: 360px) {
+  .big-btn { min-height: 110px; padding: 14px 8px; }
+  .big-btn .icon { font-size: 36px; }
+  .big-btn .label { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- ═══════════════ Splash / Login ═══════════════ -->
+<div id="page-splash" class="splash">
+  <div class="logo">🧠</div>
+  <h1>憶起守護</h1>
+  <p>串聯全家人的愛，一起守護長者的記憶</p>
+  <div class="splash-form">
+    <div class="input-group">
+      <input class="input-field" id="reg-name" placeholder="您的姓名" autocomplete="name">
+    </div>
+    <div class="input-group">
+      <input class="input-field" id="reg-phone" type="tel" placeholder="手機號碼" autocomplete="tel">
+    </div>
+    <div class="input-group">
+      <input class="input-field" id="reg-elder" placeholder="長輩的稱呼（如：媽媽）">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <select id="reg-relation" style="flex:1;min-height:60px;padding:12px 16px;font-size:20px;border-radius:14px;background:rgba(255,255,255,0.12);color:white;border:2px solid rgba(255,255,255,0.2)">
+        <option value="子女">子女</option>
+        <option value="配偶">配偶</option>
+        <option value="媳/婿">媳／婿</option>
+        <option value="孫子女">孫子女</option>
+        <option value="看護">看護</option>
+        <option value="其他">其他</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="register()" style="margin-top:16px;background:var(--accent);color:var(--text);font-size:22px">
+      💜 開始守護
+    </button>
+    <div style="margin-top:24px;text-align:center">
+      <button onclick="showJoinFamily()" style="background:none;border:none;color:rgba(255,255,255,0.7);font-size:16px;text-decoration:underline;cursor:pointer">
+        已有邀請碼？加入守護圈
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ Main App ═══════════════ -->
+<div id="page-main" class="page">
+  <div class="app-header">
+    <div class="header-top">
+      <div><h1>憶起守護</h1><div class="subtitle" id="header-elder-name">一起守護</div></div>
+      <div class="header-user" id="header-user">👤</div>
+    </div>
+  </div>
+
+  <!-- Home - 四宮格 -->
+  <div id="page-home" class="page active">
+    <div class="container">
+      <div class="big-grid">
+        <button class="big-btn big-btn-emergency pulse" onclick="showEmergency()">
+          <span class="icon">🚨</span>
+          <span class="label">緊急狀況<br>AI 指南</span>
+        </button>
+        <button class="big-btn big-btn-green" onclick="showHealth()">
+          <span class="icon">🍚</span>
+          <span class="label">生活與健康<br>紀錄</span>
+          <span class="sub">點一點就好</span>
+        </button>
+        <button class="big-btn big-btn-blue" onclick="showMedicine()">
+          <span class="icon">💊</span>
+          <span class="label">智慧用藥<br>拍照</span>
+          <span class="sub">拍藥袋就懂</span>
+        </button>
+        <button class="big-btn big-btn-purple" onclick="showJournal()">
+          <span class="icon">📍</span>
+          <span class="label">守護日誌<br>與定位</span>
+          <span class="sub">動態牆</span>
+        </button>
+      </div>
+
+      <div class="card" style="margin-top:8px">
+        <div style="font-size:16px;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:8px">
+          👨‍👩‍👧‍👦 家庭守護圈
+        </div>
+        <div id="family-members" style="margin-top:8px;font-size:16px;color:var(--text-light)">
+          載入中...
+        </div>
+        <button class="btn-outline" style="margin-top:10px;min-height:44px;font-size:16px" onclick="showInviteCode()">🔗 邀請家人加入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Emergency ═══ -->
+  <div id="page-emergency" class="page">
+    <div class="app-header" style="background:linear-gradient(135deg,var(--emergency),var(--emergency-dark))">
+      <button class="back-btn" onclick="goHome()">‹ 返回</button>
+      <h1 style="font-size:26px">🚨 緊急狀況 AI 指南</h1>
+      <div class="subtitle">冷靜！一步一步來</div>
+    </div>
+    <div class="container">
+      <div class="card">
+        <div class="card-title">目前發生什麼狀況？</div>
+        <div class="icon-grid" style="grid-template-columns:repeat(2,1fr)">
+          <div class="icon-opt" onclick="selectSymptom(this,'重複提問')"><span class="ico">🔄</span><span class="txt">重複提問</span></div>
+          <div class="icon-opt" onclick="selectSymptom(this,'幻覺')"><span class="ico">👻</span><span class="txt">看到不存在的東西</span></div>
+          <div class="icon-opt" onclick="selectSymptom(this,'遊走/走失')"><span class="ico">🚶</span><span class="txt">遊走/走失</span></div>
+          <div class="icon-opt" onclick="selectSymptom(this,'情緒暴躁')"><span class="ico">😤</span><span class="txt">情緒暴躁</span></div>
+          <div class="icon-opt" onclick="selectSymptom(this,'拒食')"><span class="ico">🍽️</span><span class="txt">不吃飯</span></div>
+          <div class="icon-opt" onclick="selectSymptom(this,'跌倒')"><span class="ico">🆘</span><span class="txt">跌倒</span></div>
+        </div>
+        <div style="margin-top:12px">
+          <textarea class="input-field" id="emergency-text" placeholder="或直接描述狀況⋯⋯（例如：他一直在找已過世的媽媽）" style="min-height:70px"></textarea>
+        </div>
+        <button class="btn-primary big-btn-emergency" style="margin-top:10px;border-radius:14px;min-height:60px;font-size:22px;border:none;grid-column:unset;width:100%" onclick="getEmergencyGuide()">
+          🚨 獲得行動指南
+        </button>
+      </div>
+      <div id="emergency-result" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- ═══ Health Log ═══ -->
+  <div id="page-health" class="page">
+    <div class="app-header" style="background:linear-gradient(135deg,#48BB78,#38A169)">
+      <button class="back-btn" onclick="goHome()">‹ 返回</button>
+      <h1 style="font-size:26px">🍚 生活與健康紀錄</h1>
+      <div class="subtitle">點一點圖示，輕鬆記錄</div>
+    </div>
+    <div class="container">
+      <div class="card">
+        <div class="card-title">🍚 飲食狀況</div>
+        <div class="icon-grid">
+          <div class="icon-opt" onclick="toggleOpt(this,'meal','吃完')"><span class="ico">✅</span><span class="txt">吃完</span></div>
+          <div class="icon-opt" onclick="toggleOpt(this,'meal','吃一半')"><span class="ico">️</span><span class="txt">吃一半</span></div>
+          <div class="icon-opt" onclick="toggleOpt(this,'meal','沒吃')"><span class="ico">❌</span><span class="txt">沒吃</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">💩 排泄狀況</div>
+        <div class="icon-grid">
+          <div class="icon-opt" onclick="toggleOpt(this,'poop','正常')"><span class="ico">✅</span><span class="txt">正常</span></div>
+          <div class="icon-opt" onclick="toggleOpt(this,'poop','軟便')"><span class="ico">🌊</span><span class="txt">軟便</span></div>
+          <div class="icon-opt" onclick="toggleOpt(this,'poop','便秘')"><span class="ico">💢</span><span class="txt">便秘</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">😊 情緒狀況</div>
+        <div class="icon-grid">
+          <div class="icon-opt" onclick="toggleOpt(this,'mood','好')"><span class="ico">😊</span><span class="txt">心情好</span></div>
+          <div class="icon-opt" onclick="toggleOpt(this,'mood','焦躁')"><span class="ico">😰</span><span class="txt">焦躁</span></div>
+          <div class="icon-opt" onclick="toggleOpt(this,'mood','疲倦')"><span class="ico">😴</span><span class="txt">疲倦</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📝 備註</div>
+        <textarea class="input-field" id="health-note" placeholder="還有什麼想記錄的？（語音輸入更方便喔）" style="min-height:60px;font-size:20px"></textarea>
+      </div>
+      <button class="btn-primary" onclick="saveHealthLog()" style="min-height:var(--touch-min);font-size:var(--font-lg)">
+        ✅ 儲存今日紀錄
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ Medicine ═══ -->
+  <div id="page-medicine" class="page">
+    <div class="app-header" style="background:linear-gradient(135deg,var(--primary-light),var(--primary))">
+      <button class="back-btn" onclick="goHome()">‹ 返回</button>
+      <h1 style="font-size:26px">💊 智慧用藥拍照</h1>
+      <div class="subtitle">拍藥袋自動辨識 + 服藥提醒</div>
+    </div>
+    <div class="container">
+      <div class="card">
+        <div class="card-title">📸 拍藥袋</div>
+        <div onclick="simulateCamera()" style="width:100%;min-height:160px;background:#EBF4FF;border-radius:14px;border:2.5px dashed var(--primary-light);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-size:var(--font-lg);font-weight:600;color:var(--primary-light)">
+          <span style="font-size:56px">📷</span>
+          點擊拍照（模擬）
+        </div>
+        <div style="font-size:14px;color:var(--text-light);margin-top:8px;text-align:center">
+          iOS/Android 版本將調用真實相機
+        </div>
+      </div>
+      <div id="medicine-result" style="display:none"></div>
+      <div class="card" id="medicine-list" style="display:none">
+        <div class="card-title">💊 今日用藥</div>
+        <div id="med-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">⏰ 自訂服藥提醒</div>
+        <div class="input-group">
+          <label>藥品名稱</label>
+          <input class="input-field" id="med-custom-name" placeholder="例如：降血壓藥">
+        </div>
+        <div class="input-group">
+          <label>服藥時間</label>
+          <input class="input-field" id="med-custom-time" type="time" value="08:00" style="font-size:24px">
+        </div>
+        <button class="btn-primary" onclick="setMedReminder()">🔔 設定提醒</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Journal & Location ═══ -->
+  <div id="page-journal" class="page">
+    <div class="app-header" style="background:linear-gradient(135deg,#805AD5,#6B46C1)">
+      <button class="back-btn" onclick="goHome()">‹ 返回</button>
+      <h1 style="font-size:26px">📍 守護日誌與定位</h1>
+      <div class="subtitle">被動查看，不主動打擾</div>
+    </div>
+    <div class="container">
+      <div class="card">
+        <div class="card-title">📍 長者位置</div>
+        <div class="map-placeholder">🗺️</div>
+        <div class="location-info">
+          <div class="loc-stat"><div class="num" id="battery-display">--</div><div class="lbl">電量</div></div>
+          <div class="loc-stat"><div class="num" id="fence-display">✅</div><div class="lbl">電子圍籬</div></div>
+          <div class="loc-stat"><div class="num" id="fall-display">0</div><div class="lbl">跌倒警報</div></div>
+        </div>
+        <div style="margin-top:10px;font-size:16px;color:var(--text-light)">
+          💡 串接 Apple HealthKit / Google Health Connect 後可顯示即時位置
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📜 動態牆日誌</div>
+        <div id="feed-entries">
+          <div style="text-align:center;padding:30px 0;color:var(--text-light);font-size:18px">
+            今日還沒有紀錄<br>
+            <span style="font-size:14px">完成生活記錄後會出現在這裡</span>
+          </div>
+        </div>
+        <!-- Ad placement -->
+        <div class="feed-ad">
+          <span class="ad-icon">🛡️</span>
+          <div><strong>推薦</strong><br><span style="font-size:14px">防走失GPS定位器 - 安心守護您的家人</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Tab Bar ═══ -->
+  <div class="tab-bar">
+    <button class="tab-item active" onclick="switchTab('home',this)"><span class="ti">🏠</span>首頁</button>
+    <button class="tab-item" onclick="switchTab('emergency',this)"><span class="ti">🚨</span>緊急</button>
+    <button class="tab-item" onclick="switchTab('health',this)"><span class="ti">🍚</span>紀錄</button>
+    <button class="tab-item" onclick="switchTab('medicine',this)"><span class="ti">💊</span>用藥</button>
+    <button class="tab-item" onclick="switchTab('journal',this)"><span class="ti">📍</span>日誌</button>
+  </div>
+</div>
+
+<!-- ═══════════════ Modals ═══════════════ -->
+<div id="modal-invite" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title">🔗 邀請家人加入守護圈</div>
+    <p style="font-size:18px;margin-bottom:16px">將以下邀請碼分享給家人：</p>
+    <div style="background:#F7FAFC;border-radius:12px;padding:20px;text-align:center;border:2px dashed var(--primary-light);margin-bottom:16px">
+      <div style="font-size:14px;color:var(--text-light)">邀請碼</div>
+      <div id="invite-code" style="font-size:36px;font-weight:800;color:var(--primary);letter-spacing:4px;margin-top:4px">------</div>
+    </div>
+    <p style="font-size:16px;color:var(--text-light);line-height:1.5">
+      💡 家人打開 APP → 點「已有邀請碼」→ 輸入上方邀請碼即可加入
+    </p>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="copyInviteCode()">📋 複製邀請碼</button>
+      <button class="btn-outline" onclick="closeModal('modal-invite')">關閉</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-join" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title">🔗 加入守護圈</div>
+    <div class="input-group">
+      <label>邀請碼</label>
+      <input class="input-field" id="join-code" placeholder="請輸入家人給您的邀請碼">
+    </div>
+    <div class="input-group">
+      <label>您的稱呼</label>
+      <input class="input-field" id="join-name" placeholder="例如：大明（兒子）">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="joinFamily()">加入</button>
+      <button class="btn-outline" onclick="closeModal('modal-join')">取消</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  憶起守護 - 前端邏輯
+// ═══════════════════════════════════════════
+
+let state = {
+  user: null,
+  family: null,
+  healthLog: { meal: null, poop: null, mood: null },
+  selectedSymptom: null,
+  medReminders: JSON.parse(localStorage.getItem('mg_meds') || '[]')
+};
+
+// ── API Helper ──
+async function api(path, data) {
+  const opt = { headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin' };
+  if (data) { opt.method = 'POST'; opt.body = JSON.stringify(data); }
+  try {
+    const r = await fetch(path, opt);
+    const text = await r.text();
+    try { return JSON.parse(text); } catch(e) { return { success: false, error: '回應格式錯誤' }; }
+  } catch(e) { return { success: false, error: '網路錯誤，請檢查連線' }; }
+}
+
+// ── Toast ──
+let toastTimer;
+function showToast(msg, dur) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.className = 'toast', dur || 2500);
+}
+
+// ── Modal ──
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// ── Register / Login ──
+async function register() {
+  const name = document.getElementById('reg-name').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const elder = document.getElementById('reg-elder').value.trim();
+  const relation = document.getElementById('reg-relation').value;
+  if (!name) { showToast('請輸入您的姓名'); return; }
+  if (!phone) { showToast('請輸入手機號碼'); return; }
+  const r = await api('/api/register', { name, phone, relation, elder_name: elder });
+  if (r.success) {
+    state.user = r;
+    showToast(`歡迎，${name}！`);
+    enterApp(r);
+  } else {
+    showToast(r.error || '登入失敗');
+  }
+}
+
+function showJoinFamily() { openModal('modal-join'); }
+
+async function joinFamily() {
+  const code = document.getElementById('join-code').value.trim();
+  const name = document.getElementById('join-name').value.trim();
+  // First register the joiner
+  const regName = name || '家人';
+  const r = await api('/api/register', { name: regName, phone: 'guest_' + Date.now(), relation: '家人' });
+  if (r.success) {
+    const jr = await api('/api/join-family', { code, name: regName, relation: '家人' });
+    if (jr.success) {
+      showToast('已加入守護圈！');
+      closeModal('modal-join');
+      state.user = r;
+      enterApp(r);
+    } else {
+      showToast(jr.error || '加入失敗');
+    }
+  }
+}
+
+// ── Enter App ──
+function enterApp(user) {
+  document.getElementById('page-splash').style.display = 'none';
+  document.getElementById('page-main').classList.add('active');
+  document.getElementById('header-user').textContent = '👤 ' + (user.name || '');
+  loadDashboard();
+}
+
+async function loadDashboard() {
+  const r = await api('/api/me');
+  if (r.success === false || !r.loggedIn) return;
+  state.family = r.family;
+  state.user = r.user;
+  document.getElementById('header-elder-name').textContent = r.family?.elder_name ? `一起守護 ${r.family.elder_name}` : '一起守護家人';
+  const members = r.family?.members || [];
+  if (members.length) {
+    document.getElementById('family-members').innerHTML = members.map(m =>
+      `<span style="display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;background:#EBF4FF;border-radius:20px;font-size:15px">${m.role === 'primary' ? '👑' : '👤'} ${m.name} (${m.relation || '家人'})</span>`
+    ).join('');
+  }
+  document.getElementById('invite-code').textContent = r.invite_code || `fam_${r.uid}`;
+  loadJournal();
+}
+
+// ── Tab Navigation ──
+function switchTab(page, btn) {
+  document.querySelectorAll('.page[id^="page-"]').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function goHome() { switchTab('home', document.querySelector('.tab-item')); }
+
+// ── Emergency ──
+function showEmergency() { switchTab('emergency'); }
+
+function selectSymptom(el, symptom) {
+  document.querySelectorAll('#page-emergency .icon-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  state.selectedSymptom = symptom;
+  document.getElementById('emergency-text').value = symptom;
+}
+
+async function getEmergencyGuide() {
+  const text = document.getElementById('emergency-text').value.trim() || state.selectedSymptom;
+  if (!text) { showToast('請選擇或描述狀況'); return; }
+  const r = await api('/api/emergency', { symptom: text });
+  if (r.success) {
+    const steps = r.steps || [];
+    document.getElementById('emergency-result').style.display = 'block';
+    document.getElementById('emergency-result').innerHTML = `
+      <div class="card fade-in" style="border-left:4px solid var(--emergency)">
+        <div style="font-size:18px;font-weight:700;color:var(--emergency);margin-bottom:12px">
+          🚨 ${r.category} - 行動指南
+        </div>
+        ${steps.map((s, i) => `<div class="guide-step"><span class="num">${i+1}</span>${s.replace(/^\d+[.、]\s*/, '')}</div>`).join('')}
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid #FED7D7;font-size:16px;color:var(--text-light)">
+          💡 若情況危急，請立即撥打 119
+          <br>失智症關懷專線：0800-474-580
+        </div>
+        <!-- Ad placement (文字關聯廣告) -->
+        <div style="margin-top:12px;padding:10px 14px;background:#FAF5FF;border-radius:10px;font-size:15px">
+          🛡️ 推薦：${r.category === '遊走/走失' ? '防走失GPS定位貼片，立即了解 →' : r.category === '拒食' ? '營養補給品，協助長者補充體力 →' : '安全輔具，讓照顧更安心 →'}
+        </div>
+      </div>
+    `;
+  } else {
+    showToast(r.error || '查詢失敗');
+  }
+}
+
+// ── Health Log ──
+function showHealth() { switchTab('health'); }
+
+function toggleOpt(el, category, value) {
+  const parent = el.parentElement;
+  parent.querySelectorAll('.icon-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  state.healthLog[category] = value;
+}
+
+async function saveHealthLog() {
+  const { meal, poop, mood } = state.healthLog;
+  if (!meal && !poop && !mood) { showToast('請至少點選一個項目'); return; }
+  const note = document.getElementById('health-note').value.trim();
+  const r = await api('/api/health-log', { meal, poop, mood, note });
+  if (r.success) {
+    showToast('✅ 紀錄已儲存！');
+    state.healthLog = { meal: null, poop: null, mood: null };
+    document.querySelectorAll('#page-health .icon-opt').forEach(o => o.classList.remove('selected'));
+    document.getElementById('health-note').value = '';
+    loadJournal();
+  } else {
+    showToast(r.error || '儲存失敗');
+  }
+}
+
+// ── Medicine ──
+function showMedicine() { switchTab('medicine'); renderMeds(); }
+
+function simulateCamera() {
+  // Simulate OCR - in real app would open camera
+  const sampleTexts = ['Donepezil 10mg', 'Memantine 5mg', 'Quetiapine 25mg'];
+  const picked = sampleTexts[Math.floor(Math.random() * sampleTexts.length)];
+  medicineOCR(picked);
+}
+
+async function medicineOCR(text) {
+  const r = await api('/api/medicine', { text });
+  if (r.success && r.recognized.length) {
+    document.getElementById('medicine-result').style.display = 'block';
+    document.getElementById('medicine-result').innerHTML = `
+      <div class="card fade-in">
+        <div class="card-title">🔍 辨識結果</div>
+        ${r.recognized.map(m => `
+          <div class="med-card">
+            <div class="med-name">${m.name}</div>
+            <div class="med-info">${m.usage}</div>
+            <div class="med-info" style="font-size:14px">${m.note}</div>
+            <button class="med-btn med-pending" onclick="addReminder('${m.name}')">🔔 設定服藥提醒</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('medicine-list').style.display = 'block';
+    const existing = state.medReminders.find(m => m.name === r.recognized[0].name);
+    if (!existing) {
+      state.medReminders.push({ name: r.recognized[0].name, time: '08:00', taken: false });
+      localStorage.setItem('mg_meds', JSON.stringify(state.medReminders));
+    }
+    renderMeds();
+    showToast('📸 藥袋辨識完成！');
+  } else {
+    document.getElementById('medicine-result').style.display = 'block';
+    document.getElementById('medicine-result').innerHTML = `
+      <div class="card fade-in">
+        <div class="card-title">🔍 辨識結果</div>
+        <div style="font-size:18px;color:var(--text-light);text-align:center;padding:12px">
+          ⚠️ 尚未辨識出藥品資訊<br>
+          <span style="font-size:16px">請手動輸入藥品名稱</span>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function renderMeds() {
+  const list = document.getElementById('med-list');
+  if (!state.medReminders.length) {
+    list.innerHTML = '<div style="font-size:18px;color:var(--text-light);text-align:center;padding:12px">今日還沒有用藥提醒</div>';
+    return;
+  }
+  list.innerHTML = state.medReminders.map((m, i) => `
+    <div class="med-card">
+      <div class="med-name">${m.name}</div>
+      <div class="med-info">⏰ ${m.time}</div>
+      <button class="med-btn ${m.taken ? 'med-taken' : 'med-pending'}" onclick="toggleMed(${i})">
+        ${m.taken ? '✅ 已服藥' : '⏳ 尚未服藥 - 點我確認'}
+      </button>
+    </div>
+  `).join('');
+}
+
+function addReminder(name) {
+  const existing = state.medReminders.find(m => m.name === name);
+  if (!existing) {
+    state.medReminders.push({ name, time: '08:00', taken: false });
+    localStorage.setItem('mg_meds', JSON.stringify(state.medReminders));
+    renderMeds();
+    showToast(`✅ 已設定 ${name} 的服藥提醒`);
+  } else {
+    showToast('已設定過提醒了');
+  }
+}
+
+function toggleMed(i) {
+  state.medReminders[i].taken = !state.medReminders[i].taken;
+  localStorage.setItem('mg_meds', JSON.stringify(state.medReminders));
+  renderMeds();
+  if (state.medReminders[i].taken) showToast('✅ 已服藥，真棒！');
+}
+
+async function setMedReminder() {
+  const name = document.getElementById('med-custom-name').value.trim();
+  const time = document.getElementById('med-custom-time').value;
+  if (!name) { showToast('請輸入藥品名稱'); return; }
+  const r = await api('/api/med-reminder', { drug: name, time });
+  if (r.success) {
+    addReminder(name);
+    document.getElementById('med-custom-name').value = '';
+    showToast(r.message || '提醒已設定！');
+  }
+}
+
+// ── Journal & Location ──
+function showJournal() { switchTab('journal'); loadJournal(); }
+
+async function loadJournal() {
+  const r = await api('/api/journal');
+  if (!r.success) return;
+  const entries = r.all_entries || [];
+  const feed = document.getElementById('feed-entries');
+  if (!entries.length) {
+    feed.innerHTML = '<div style="text-align:center;padding:30px 0;color:var(--text-light);font-size:18px">還沒有日誌紀錄<br><span style="font-size:14px">完成生活記錄後會出現在這裡</span></div>';
+    return;
+  }
+  let html = '';
+  entries.slice().reverse().forEach((e, i) => {
+    if (e.type === 'alert') {
+      html += `<div class="feed-entry fade-in" style="background:#FFF5F5;border-radius:12px;padding:12px;margin-bottom:8px">
+        <div class="feed-avatar">🚨</div>
+        <div class="feed-body"><div class="feed-name" style="color:var(--emergency)">跌倒警報</div>
+        <div class="feed-text">${e.alert}</div><div class="feed-time">${e.timestamp || e.date}</div></div></div>`;
+    } else {
+      const items = [];
+      if (e.meal) items.push(e.meal === '吃完' ? '🍚✅' : e.meal === '吃一半' ? '🍚️' : '🍚❌');
+      if (e.poop) items.push(e.poop === '正常' ? '💩✅' : e.poop === '軟便' ? '💩🌊' : '💩💢');
+      if (e.mood) items.push(e.mood === '好' ? '😊' : e.mood === '焦躁' ? '😰' : '😴');
+      html += `<div class="feed-entry fade-in">
+        <div class="feed-avatar">${state.user?.name?.[0] || '👤'}</div>
+        <div class="feed-body">
+          <div class="feed-name">${state.user?.name || '家人'}</div>
+          <div class="feed-text">${items.join(' ')}${e.note ? ' — ' + e.note : ''}</div>
+          <div class="feed-time">${e.timestamp || e.date}</div>
+        </div>
+      </div>`;
+    }
+    // Native feed ad every 5-6 entries
+    if (i > 0 && i % 5 === 0) {
+      const ads = [
+        { icon: '🛡️', title: '防走失GPS定位器', desc: '精準定位，安全守護' },
+        { icon: '🍼', title: '營養補給品', desc: '均衡營養，體力滿滿' },
+        { icon: '🪑', title: '浴室安全扶手', desc: '防跌倒，安心沐浴' },
+        { icon: '💊', title: '智慧藥盒', desc: '自動分藥，準時服藥' }
+      ];
+      const ad = ads[i/5 % ads.length];
+      html += `<div class="feed-ad fade-in"><span class="ad-icon">${ad.icon}</span><div><strong>${ad.title}</strong><br><span style="font-size:14px">${ad.desc}</span></div></div>`;
+    }
+  });
+  feed.innerHTML = html;
+}
+
+function showInviteCode() { openModal('modal-invite'); }
+
+function copyInviteCode() {
+  const code = document.getElementById('invite-code').textContent;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(code).then(() => {
+      showToast('✅ 已複製邀請碼！');
+      closeModal('modal-invite');
+    });
+  } else {
+    showToast('邀請碼：' + code);
+    closeModal('modal-invite');
+  }
+}
+
+// ── Auto-login check ──
+async function checkSession() {
+  const r = await api('/api/me');
+  if (r.loggedIn) {
+    document.getElementById('page-splash').style.display = 'none';
+    document.getElementById('page-main').classList.add('active');
+    document.getElementById('header-user').textContent = '👤 ' + (r.name || '');
+    state.user = r;
+    loadDashboard();
+  }
+}
+checkSession();
+
+// ── Battery Simulation ──
+let battery = 85;
+setInterval(() => {
+  battery = Math.max(10, battery - Math.floor(Math.random() * 3));
+  const el = document.getElementById('battery-display');
+  if (el) el.textContent = battery + '%';
+  if (battery < 20 && el) el.style.color = 'var(--emergency)';
+}, 8000);
+document.getElementById('battery-display').textContent = '85%';
+document.getElementById('fence-display').textContent = '✅ 安全';
+document.getElementById('fall-display').textContent = '0';
+</script>
+</body>
+</html>
